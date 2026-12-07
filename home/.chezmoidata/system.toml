@@ -25,3 +25,7 @@ DSDontWriteUSBStores = true
 
 [system."com.apple.menuextra.clock"]
 ShowSeconds = true
+
+# Save screenshots to ~/Screenshots instead of the Desktop.
+[system."com.apple.screencapture"]
+location = "$HOME/Screenshots"
