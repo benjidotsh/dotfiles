@@ -46,8 +46,9 @@ run_quietly {{ printf "Failed to add agent skills from %s." $remote | quote }} "
 {{ end -}}
 
 # Each agent CLI is converged only where its profile installs it. Vendor
-# marketplaces (Anthropic's official, OpenAI's openai-*, Copilot's defaults) and
-# claude.ai-synced plugins are outside the authoritative set.
+# marketplaces (Anthropic's official, OpenAI's openai-*, Copilot's defaults),
+# CLI builtins and claude.ai-synced plugins are outside the
+# authoritative set.
 if [ -x "$claude" ]; then
 {{- range $source, $ids := $plugins }}
   run_quietly {{ printf "Failed to add Claude Code marketplace %s." $source | quote }} "$claude" plugin marketplace add {{ $source | quote }}
@@ -57,7 +58,7 @@ if [ -x "$claude" ]; then
   run_quietly {{ printf "Failed to install Claude Code plugin %s." . | quote }} "$claude" plugin install {{ . | quote }} --scope user --yes
   run_quietly {{ printf "Failed to update Claude Code plugin %s." . | quote }} "$claude" plugin update {{ . | quote }} --scope user --yes
 {{- end }}
-  installed=$("$claude" plugin list --json | "$jq" -r '.[] | select(.scope == "user" and (.id | endswith("@claude-plugins-official") | not)) | .id')
+  installed=$("$claude" plugin list --json | "$jq" -r '.[] | select(.scope == "user" and (.id | test("@(claude-plugins-official|builtin)$") | not)) | .id')
   for id in $installed; do
     listed_in "$id" "$declared_plugins" || run_quietly "Failed to uninstall Claude Code plugin $id." "$claude" plugin uninstall "$id" --scope user --yes
   done
@@ -100,7 +101,7 @@ if [ -x "$copilot" ]; then
 {{- range $declared }}
   run_quietly {{ printf "Failed to install Copilot plugin %s." . | quote }} "$copilot" plugin install {{ . | quote }}
 {{- end }}
-  installed=$("$copilot" plugin list --json | "$jq" -r '.[] | "\(.name)@\(.marketplace)"')
+  installed=$("$copilot" plugin list --json | "$jq" -r '.[] | select(.source != "builtin") | "\(.name)@\(.marketplace)"')
   for id in $installed; do
     listed_in "$id" "$declared_plugins" || run_quietly "Failed to uninstall Copilot plugin $id." "$copilot" plugin uninstall "$id"
   done
