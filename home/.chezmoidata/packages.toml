@@ -25,6 +25,7 @@ casks = [
   "ghostty",
   "monitorcontrol",
   "spotify",
+  "herdr-app",
   "visual-studio-code",
   "helium-browser",
 ]

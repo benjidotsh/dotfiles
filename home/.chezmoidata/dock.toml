@@ -2,10 +2,9 @@
 apps = [
   "/System/Applications/Apps.app",
   "/Applications/Helium.app",
-  "/Applications/Discord.app",
   "/Applications/Spotify.app",
   "/Applications/Ghostty.app",
-  "/Applications/Visual Studio Code.app",
+  "/Applications/Herdr.app",
 ]
 folders = ["$HOME/Downloads"]
 
@@ -14,9 +13,8 @@ apps = [
   "/System/Applications/Apps.app",
   "/Applications/Helium.app",
   "/Applications/Slack.app",
-  "/Applications/Discord.app",
   "/Applications/Spotify.app",
   "/Applications/Ghostty.app",
-  "/Applications/Visual Studio Code.app",
+  "/Applications/Herdr.app",
 ]
-folders = ["$HOME/Downloads"]
+folders = ["$HOME/Downloads", "$HOME/DPG"]
