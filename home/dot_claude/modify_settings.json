@@ -1,0 +1,5 @@
+#!/bin/bash
+# Points Claude Code's status line at herdr-statusline.sh (Herdr's context ring); every other key stays machine-local.
+set -euo pipefail
+input=$(cat)
+printf '%s' "${input:-{\}}" | jq --indent 2 '.statusLine = {type: "command", command: "/bin/bash \"$HOME/.claude/herdr-statusline.sh\""}'
