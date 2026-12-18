@@ -18,8 +18,6 @@ casks = [
   "1password",
   "1password-cli",
   "benjidotsh/tap/cloud-app",
-  "claude",
-  "claude-code@latest",
   "discord",
   "font-meslo-lg-nerd-font",
   "ghostty",
@@ -35,7 +33,6 @@ mas = [
   { name = "Xcode", id = 497799835 },
 ]
 vscode = [
-  "anthropic.claude-code",
   "bierner.markdown-mermaid",
   "catppuccin.catppuccin-vsc",
   "catppuccin.catppuccin-vsc-icons",
@@ -58,6 +55,8 @@ casks = [
   "autodesk-fusion",
   "bambu-studio",
   "beid-token",
+  "chatgpt",
+  "codex",
   "iina",
   "openscad@snapshot",
   "orbstack",
@@ -70,6 +69,7 @@ mas = []
 vscode = [
   "antyos.openscad",
   "bradlc.vscode-tailwindcss",
+  "openai.chatgpt",
   "platformio.platformio-ide",
   "ms-vscode.cpptools",
 ]
@@ -85,6 +85,8 @@ formulae = [
 ]
 casks = [
   "azure-cli",
+  "claude",
+  "claude-code@latest",
   "dbeaver-community",
   "httpie-desktop",
   "nosql-workbench",
@@ -97,6 +99,7 @@ mas = [
   { name = "Hidden Bar", id = 1452453066 },
 ]
 vscode = [
+  "anthropic.claude-code",
   "golang.go",
   "hashicorp.terraform",
 ]
